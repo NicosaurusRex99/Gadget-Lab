@@ -36,7 +36,7 @@ public class ModModelProvider extends ModelProvider {
     private final PackOutput packOutput;
 
     public ModModelProvider(PackOutput output) {
-        super(output, MODID);
+        super(output);
         this.packOutput = output;
     }
 

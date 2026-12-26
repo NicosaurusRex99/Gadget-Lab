@@ -9,7 +9,6 @@ import net.neoforged.fml.event.lifecycle.*;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import nicusha.gadget_lab.events.*;
 import nicusha.gadget_lab.registry.*;
 import org.slf4j.Logger;
 
@@ -21,7 +20,6 @@ public class GadgetLab
 
     public GadgetLab(IEventBus bus, ModContainer container) {
         bus.addListener(this::common);
-        bus.addListener(this::client);
 
         BlockRegistry.BLOCKS.register(bus);
         ItemRegistry.ITEMS.register(bus);
@@ -35,18 +33,12 @@ public class GadgetLab
 
         bus.addListener(this::addCreative);
         NeoForge.EVENT_BUS.register(this);
-        bus.addListener(EntityRegistry::registerRenderers);
 
     }
 
     private void common(final FMLCommonSetupEvent event)
     {
 
-    }
-    private void client(final FMLClientSetupEvent event)
-    {
-        BlockRegistry.renderTiles();
-        NeoForge.EVENT_BUS.register(PocketWatchEvent.class);
     }
     private void addCreative(BuildCreativeModeTabContentsEvent event)
     {

@@ -31,7 +31,7 @@ public class ModLangProvider extends LanguageProvider {
     private static final Gson GSON = new Gson();
 
     public ModLangProvider(PackOutput output, String locale) {
-        super(output, GadgetLab.MODID, locale);
+        super(output, locale);
         this.locale = locale;
         loadExistingTranslations(output);
     }

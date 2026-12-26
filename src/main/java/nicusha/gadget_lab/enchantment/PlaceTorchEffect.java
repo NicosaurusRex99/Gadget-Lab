@@ -42,7 +42,8 @@ public record PlaceTorchEffect(int maxBlockLight, int maxCombinedLight, int dura
             level.destroyBlock(targetPos, true, player);
         }
         level.setBlock(targetPos, torch, Block.UPDATE_ALL);
-        level.playSound(null, targetPos, torch.getSoundType().getPlaceSound(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        torch.getSounds(level, targetPos, player).placeSound().ifPresent(sound ->
+                level.playSound(null, targetPos, sound.value(), SoundSource.BLOCKS, 1.0F, 1.0F));
         if (charge) {
             stack.setDamageValue(stack.getDamageValue() + durabilityCost);
         }

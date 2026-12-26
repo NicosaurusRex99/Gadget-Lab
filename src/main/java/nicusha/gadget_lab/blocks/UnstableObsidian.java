@@ -59,7 +59,8 @@ public class UnstableObsidian extends IceBlock {
             serverLevel.scheduleTick(blockPos, this, Mth.nextInt(randomSource, 20, 40));
         }
     }
-    public static BlockState meltsInto() {
+    @Override
+    public BlockState meltsInto() {
         return Blocks.LAVA.defaultBlockState();
     }
 

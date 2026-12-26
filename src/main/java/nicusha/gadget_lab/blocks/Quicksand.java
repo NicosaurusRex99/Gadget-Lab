@@ -1,5 +1,6 @@
 package nicusha.gadget_lab.blocks;
 
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.*;
 import net.minecraft.core.particles.ParticleTypes;
@@ -36,7 +37,7 @@ public class Quicksand extends FallingBlock {
     }
 
     public Quicksand() {
-        super(Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(SoundType.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "quicksand"))));
+        super(Properties.ofFullCopy(Blocks.SAND).mapColor(MapColor.SAND).instrument(NoteBlockInstrument.SNARE).strength(0.5F).sound(BlockSoundSets.SAND).setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(MODID, "quicksand"))));
     }
 
     public Quicksand(Properties properties) {

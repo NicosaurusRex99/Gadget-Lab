@@ -25,7 +25,7 @@ public class ModItemTagProvider extends ItemTagsProvider {
     public static final TagKey<Item> TRIMMABLE_ARMOR = create("minecraft", "trimmable_armor");
 
     public ModItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> future) {
-        super(output, future, GadgetLab.MODID);
+        super(output, future);
     }
 
     @Override

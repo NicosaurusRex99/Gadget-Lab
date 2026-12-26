@@ -12,7 +12,7 @@ import static nicusha.gadget_lab.GadgetLab.MODID;
 
 public class ModEnchantmentTagProvider extends EnchantmentTagsProvider {
     public ModEnchantmentTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, MODID);
+        super(output, lookupProvider);
     }
 
     @Override

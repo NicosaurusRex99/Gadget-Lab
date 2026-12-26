@@ -20,7 +20,7 @@ public class ModBlockTagProvider extends BlockTagsProvider {
     public static final TagKey<Block> SAND = commonTag("sands");
 
     public ModBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, MODID);
+        super(output, lookupProvider);
     }
 
     @Override
@@ -28,39 +28,38 @@ public class ModBlockTagProvider extends BlockTagsProvider {
         tag(VEGETATION)
                 .addTags(BlockTags.FLOWERS, BlockTags.CROPS)
                 .add(
-                        Blocks.SHORT_GRASS.builtInRegistryHolder().getKey(),
-                        Blocks.TALL_GRASS.builtInRegistryHolder().getKey(),
-                        Blocks.DEAD_BUSH.builtInRegistryHolder().getKey()
+                        Blocks.SHORT_GRASS.builtInRegistryHolder().key(),
+                        Blocks.TALL_GRASS.builtInRegistryHolder().key(),
+                        Blocks.DEAD_BUSH.builtInRegistryHolder().key()
                 );
 
-        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(BlockRegistry.quicksand.getKey());
-        tag(SAND).add(BlockRegistry.quicksand.getKey());
+        tag(BlockTags.MINEABLE_WITH_SHOVEL).add(BlockRegistry.quicksand.key());
+        tag(SAND).add(BlockRegistry.quicksand.key());
 
         tag(BlockTags.MINEABLE_WITH_PICKAXE).add(
-                BlockRegistry.unstable_obsidian.getKey(),
-                BlockRegistry.pedestal.getKey(),
-                BlockRegistry.white.getKey(),
-                BlockRegistry.orange.getKey(),
-                BlockRegistry.magenta.getKey(),
-                BlockRegistry.light_blue.getKey(),
-                BlockRegistry.yellow.getKey(),
-                BlockRegistry.light_green.getKey(),
-                BlockRegistry.pink.getKey(),
-                BlockRegistry.gray.getKey(),
-                BlockRegistry.light_gray.getKey(),
-                BlockRegistry.cyan.getKey(),
-                BlockRegistry.purple.getKey(),
-                BlockRegistry.blue.getKey(),
-                BlockRegistry.brown.getKey(),
-                BlockRegistry.green.getKey(),
-                BlockRegistry.red.getKey(),
-                BlockRegistry.black.getKey()
+                BlockRegistry.unstable_obsidian.key(),
+                BlockRegistry.pedestal.key(),
+                BlockRegistry.white.key(),
+                BlockRegistry.orange.key(),
+                BlockRegistry.magenta.key(),
+                BlockRegistry.light_blue.key(),
+                BlockRegistry.yellow.key(),
+                BlockRegistry.light_green.key(),
+                BlockRegistry.pink.key(),
+                BlockRegistry.gray.key(),
+                BlockRegistry.light_gray.key(),
+                BlockRegistry.cyan.key(),
+                BlockRegistry.purple.key(),
+                BlockRegistry.blue.key(),
+                BlockRegistry.brown.key(),
+                BlockRegistry.green.key(),
+                BlockRegistry.red.key(),
+                BlockRegistry.black.key()
         );
 
-        // Automatic tag assignment for generic block types
         for (var entry : BlockRegistry.BLOCKS.getEntries()) {
             Block b = entry.get();
-            var key = b.builtInRegistryHolder().getKey();
+            var key = b.builtInRegistryHolder().key();
 
             if (b instanceof StairBlock) tag(BlockTags.STAIRS).add(key);
             if (b instanceof SlabBlock) tag(BlockTags.SLABS).add(key);

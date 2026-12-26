@@ -5,15 +5,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RenderHudLayerEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import nicusha.gadget_lab.registry.ItemRegistry;
 
 public class PocketWatchEvent {
 
     @SubscribeEvent
-    public static void renderGameOverlayEvent(RenderGuiLayerEvent.Post event) {
-        if (!event.getName().equals(VanillaGuiLayers.HOTBAR)) {
+    public static void renderGameOverlayEvent(RenderHudLayerEvent.Post event) {
+        if (!event.getName().equals(VanillaHudLayers.HOTBAR)) {
             return;
         }
         Minecraft mc = Minecraft.getInstance();

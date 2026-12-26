@@ -1,6 +1,5 @@
 package nicusha.gadget_lab.registry;
 
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -12,7 +11,6 @@ import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.*;
 import nicusha.gadget_lab.block_entities.PedestalBlockEntity;
 import nicusha.gadget_lab.blocks.*;
-import nicusha.gadget_lab.client.PedestalBlockRenderer;
 
 import java.util.function.Supplier;
 
@@ -45,10 +43,6 @@ public class BlockRegistry {
 
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<PedestalBlockEntity>> PEDESTAL = BLOCK_ENTITIES.register("pedestal", () -> new BlockEntityType<>(PedestalBlockEntity::new, BlockRegistry.pedestal.get()));
-
-    public static void renderTiles(){
-        BlockEntityRenderers.register(BlockRegistry.PEDESTAL.get(), PedestalBlockRenderer::new);
-    }
 
     private static <T extends Block> DeferredBlock<T> registerTablessBlock(String registryName, Supplier<T> block) {
         DeferredBlock<T> registeredBlock = BLOCKS.register(registryName, block);
